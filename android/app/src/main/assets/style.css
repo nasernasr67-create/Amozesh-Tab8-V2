@@ -1,0 +1,89 @@
+:root{--bg:#f3f5fb;--card:#fff;--tx:#1d2433;--mut:#69748a;--pri:#4457d6;--soft:#e8ebfc;--line:#dde1ec;--ok:#1f8a5b;--bad:#c63d4f}
+body.dark{--bg:#12151d;--card:#1c212d;--tx:#eef0f6;--mut:#9aa4b8;--pri:#8c9bff;--soft:#2a3150;--line:#2e3546;--ok:#52c995;--bad:#ff7d8d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.8 Vazirmatn,Tahoma,sans-serif;padding-bottom:84px}
+header{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;background:var(--pri);color:#fff;padding:10px 16px}
+body.dark header{color:#12151d}
+header h1{font-size:18px;margin:0}
+header button{background:#ffffff33;color:inherit}
+main{padding:12px;max-width:720px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;min-width:0;background:none;color:var(--mut);padding:6px 0;font-size:11px;border-radius:0}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:var(--pri);background:var(--soft)}
+button{font:inherit;border:0;border-radius:10px;padding:8px 14px;background:var(--pri);color:#fff;cursor:pointer}
+body.dark button{color:#12151d}
+body.dark nav button{color:var(--mut)}body.dark nav button.on{color:var(--pri)}
+button.alt,body.dark button.alt{background:var(--soft);color:var(--tx)}
+button.del,body.dark button.del{background:none;color:var(--bad);padding:4px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.card h2{font-size:16px;margin:0 0 6px}
+.row{display:flex;gap:8px;align-items:center}
+.row .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.wrap{flex-wrap:wrap}
+.mut{color:var(--mut);font-size:13px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.chips button{white-space:nowrap;background:var(--card);color:var(--tx);border:1px solid var(--line)}
+.chips button.on{background:var(--pri);color:#fff}
+body.dark .chips button{color:var(--tx)}body.dark .chips button.on{color:#12151d}
+.num{width:30px;height:30px;flex:none;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700}
+.done .grow{text-decoration:line-through;opacity:.55}
+input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--tx);margin:3px 0 8px}
+input[type=checkbox]{width:22px;height:22px;flex:none;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{background:var(--card)!important;color:var(--tx)!important;border:1px solid var(--line);padding:16px 8px;text-align:center}
+.tile b{display:block;font-size:28px;font-weight:400}
+#modal{position:fixed;inset:0;background:#0008;z-index:5;display:grid;place-items:center;padding:16px}
+#sheet{background:var(--card);border-radius:16px;padding:16px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+#toast{position:fixed;bottom:96px;left:16px;right:16px;z-index:6;background:#222c;color:#fff;border-radius:10px;padding:10px;text-align:center}
+.screen{direction:ltr;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+#expr{font-size:26px;min-height:46px;overflow-wrap:anywhere}#res{font-size:20px;color:var(--mut);min-height:34px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.keys button{font-size:22px;padding:12px 0}
+.lesson p{margin:6px 0}
+.opt{display:block;width:100%;text-align:right;margin:5px 0}
+.opt.ok,body.dark .opt.ok{background:var(--ok);color:#fff}.opt.no,body.dark .opt.no{background:var(--bad);color:#fff}
+.big{font-size:44px;text-align:center;margin:8px}
+table{width:100%;border-collapse:collapse}td{border:1px solid var(--line);padding:4px;text-align:center}
+.card>.row+.row{margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.mem,body.dark .mem{min-height:74px;padding:4px;background:var(--card);color:var(--tx);border:2px solid var(--line);font-size:15px}
+.mem.up,body.dark .mem.up{background:var(--soft);border-color:var(--pri)}
+.mem.ok,body.dark .mem.ok,.board button.ok,body.dark .board button.ok{background:var(--ok);color:#fff}
+.mem.no,body.dark .mem.no,.board button.no,body.dark .board button.no{background:var(--bad);color:#fff}
+.board{direction:ltr;display:grid;gap:3px;margin-bottom:10px}
+.board button,body.dark .board button{padding:0;aspect-ratio:1;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:6px}
+.board i{display:grid;place-items:center;font-style:normal;font-weight:700}
+.bot{grid-template-columns:repeat(5,1fr);max-width:340px;margin-inline:auto}
+.bot span{aspect-ratio:1;display:grid;place-items:center;font-size:28px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.warn{border:2px solid #e8a317}
+/* محیط ماجراجویی و آموزگار آفلاین */
+.tutor-banner,.tutor-hero{background:linear-gradient(135deg,var(--soft),var(--card));border:1px solid var(--pri)}
+.tutor-hero{text-align:center}.tutor-hero .big{font-size:54px;margin:0}
+.adventure-hero{background:linear-gradient(135deg,#263d91,#7865cf);color:#fff;border:0;padding:18px}
+.adventure-hero .mut{color:#e5e8ff}.avatar{font-size:48px;background:#ffffff25;border-radius:18px;padding:8px}
+.stats{justify-content:space-around;flex-wrap:wrap;margin:12px 0;font-weight:700}
+.progress-track{height:12px;border-radius:20px;background:#ffffff45;overflow:hidden;margin:8px 0}
+.progress-track i{display:block;height:100%;background:#ffd45c;border-radius:20px}
+.mission{border:2px dashed #e6b84d;background:linear-gradient(135deg,var(--card),#fff7df)}
+.adventure-tile{min-height:120px;border-bottom:4px solid var(--pri)!important}
+
+/* پیام آغاز برنامه برای مائده خانم */
+#welcomeSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:24px;background:radial-gradient(circle at 50% 35%,#55428d 0%,#28234f 48%,#11172f 100%);color:#fff;text-align:center;opacity:1;transition:opacity .6s ease,visibility .6s ease}
+#welcomeSplash:before,#welcomeSplash:after{content:"";position:absolute;width: min(78vw,430px);aspect-ratio:1;border:1px solid #ffffff22;border-radius:50%;pointer-events:none}
+#welcomeSplash:after{width:min(94vw,520px);border-color:#f6d58b25}
+#welcomeSplash.welcome-hide{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-card{position:relative;z-index:1;width:min(100%,430px);padding:34px 20px 28px;border:1px solid #f7dfad77;border-radius:30px;background:linear-gradient(145deg,#ffffff20,#ffffff08);box-shadow:0 18px 55px #080d2b66;backdrop-filter:blur(7px);animation:welcomeRise .9s ease both}
+.welcome-flower{font-size:48px;line-height:1.3;margin-bottom:8px;filter:drop-shadow(0 4px 10px #f8b9d755)}
+.welcome-small{font-family:"Noto Naskh Arabic UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif;font-size:17px;color:#f8dfb0;letter-spacing:.2px}
+.welcome-message{margin-top:12px;font-family:"Noto Naskh Arabic UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif;font-size:clamp(27px,7vw,36px);font-weight:700;line-height:1.9;text-shadow:0 3px 14px #090b28aa}
+.welcome-message span{display:inline-block;color:#ffe2a0;font-size:clamp(37px,10vw,52px);text-shadow:0 2px 18px #f7d58b55}
+.welcome-heart{margin-top:10px;color:#ffb6ca;font-size:23px;animation:welcomeBeat 1.3s ease-in-out infinite}
+.welcome-sparkle{position:absolute;color:#ffe6a8;font-size:30px;opacity:.75;animation:welcomeTwinkle 2s ease-in-out infinite alternate}
+.sparkle-one{top:17%;right:15%}.sparkle-two{bottom:19%;left:14%;animation-delay:.7s}
+.welcome-hint{position:relative;z-index:1;margin-top:22px;color:#ffffffb8;font:13px/1.8 "Noto Naskh Arabic UI","Noto Naskh Arabic",Tahoma,sans-serif}
+@keyframes welcomeRise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes welcomeBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes welcomeTwinkle{from{opacity:.25;transform:scale(.8) rotate(-12deg)}to{opacity:1;transform:scale(1.15) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){#welcomeSplash,.welcome-card,.welcome-heart,.welcome-sparkle{animation:none;transition:none}}

@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+
+android {
+    namespace 'ir.myschool.planner'
+    compileSdk 34
+    ndkVersion '27.2.12479018'
+
+    defaultConfig {
+        applicationId 'ir.myschool.planner'
+        minSdk 24
+        targetSdk 34
+        def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+        versionCode run
+        versionName "1.${run}"
+        ndk { abiFilters 'arm64-v8a' }
+    }
+
+    externalNativeBuild {
+        cmake { path 'src/main/cpp/CMakeLists.txt'; version '3.22.1' }
+    }
+
+    // Fixed DEBUG signing key: keeps test APK signatures stable across GitHub Actions runs.
+    // This key is only for test/debug builds; never use it for a public release.
+    signingConfigs {
+        stableDebug {
+            storeFile file("${rootProject.projectDir}/signing/amoozesh-debug.keystore")
+            storePassword 'amoozesh-debug-2026'
+            keyAlias 'amoozeshdebug'
+            keyPassword 'amoozesh-debug-2026'
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+            signingConfig signingConfigs.stableDebug
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+}

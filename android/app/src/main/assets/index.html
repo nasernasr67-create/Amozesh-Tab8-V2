@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#123b78">
+<title>آموزش</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="welcomeSplash" role="status" aria-label="برای دختر نازم مائده خانم">
+  <div class="welcome-sparkle sparkle-one">✦</div>
+  <div class="welcome-sparkle sparkle-two">✧</div>
+  <div class="welcome-card">
+    <div class="welcome-flower" aria-hidden="true">🌸</div>
+    <div class="welcome-small">با عشق و بهترین آرزوها</div>
+    <div class="welcome-message">برای دختر نازم<br><span>مائده خانم</span></div>
+    <div class="welcome-heart" aria-hidden="true">♥</div>
+  </div>
+  <div class="welcome-hint">برای ورود لمس کن</div>
+</div>
+<script>
+(function(){
+  var splash=document.getElementById('welcomeSplash');
+  if(!splash)return;
+  function closeSplash(){
+    if(splash.classList.contains('welcome-hide'))return;
+    splash.classList.add('welcome-hide');
+    setTimeout(function(){if(splash.parentNode)splash.parentNode.removeChild(splash);},650);
+  }
+  splash.addEventListener('click',closeSplash,{once:true});
+  setTimeout(closeSplash,3200);
+})();
+</script>
+<header><button id="back" hidden>→ برگشت</button><h1 id="title"></h1></header>
+<main id="view"></main>
+<nav id="nav"></nav>
+<div id="modal" hidden><form id="sheet"></form></div>
+<div id="toast" hidden></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<input type="file" id="pdfFile" accept="application/pdf,.pdf" hidden>
+<script src="config.js"></script>
+<script src="lessons.js"></script>
+<!-- فایل PDF.js در زمان ساخت APK به‌صورت محلی بسته‌بندی می‌شود. -->
+<script src="vendor/pdf.min.js"></script>
+<script src="app.js"></script>
+<script src="games.js"></script>
+</body>
+</html>
