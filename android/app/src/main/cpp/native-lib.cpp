@@ -57,17 +57,47 @@ Java_ir_myschool_planner_MainActivity_nativeGenerate(JNIEnv * env, jobject, jstr
 
         llama_memory_clear(llama_get_memory(g_ctx), true);
         const llama_vocab * vocab = llama_model_get_vocab(g_model);
-        int32_t needed = llama_tokenize(vocab, prompt.c_str(), (int32_t)prompt.size(), nullptr, 0, true, true);
-        if (needed == 0 || needed == INT32_MIN) return env->NewStringUTF("متن پرسش قابل پردازش نیست.");
+        // Tokenize through one helper so the prompt can be measured and safely shortened.
+        auto tokenize_prompt = [&](const std::string & text, std::vector<llama_token> & out) -> int32_t {
+            int32_t count = llama_tokenize(vocab, text.c_str(), (int32_t)text.size(), nullptr, 0, true, true);
+            if (count == 0 || count == INT32_MIN) return 0;
+            out.resize((size_t)(count < 0 ? -count : count));
+            int32_t actual = llama_tokenize(vocab, text.c_str(), (int32_t)text.size(), out.data(), (int32_t)out.size(), true, true);
+            if (actual <= 0) return 0;
+            out.resize((size_t)actual);
+            return actual;
+        };
 
-        std::vector<llama_token> tokens((size_t)(needed < 0 ? -needed : needed));
-        int32_t n_prompt = llama_tokenize(vocab, prompt.c_str(), (int32_t)prompt.size(), tokens.data(), (int32_t)tokens.size(), true, true);
+        std::vector<llama_token> tokens;
+        int32_t n_prompt = tokenize_prompt(prompt, tokens);
         if (n_prompt <= 0) return env->NewStringUTF("تبدیل پرسش به ورودی مدل ناموفق بود.");
 
-        const int limit = std::max(32, std::min((int)maxTokens, 160));
-        if (n_prompt + limit + 8 > 1024) {
-            return env->NewStringUTF("ورودی بازیابی‌شده هنوز از ظرفیت مدل بیشتر است؛ تعداد منابع ارسالی باید کمتر شود. سؤال شما حذف نشده است.");
+        // Never reject an otherwise valid question just because retrieved book passages
+        // consumed the context window. First shorten the retrieved passages, preserving
+        // the student's actual question and the teaching instructions.
+        int limit = std::max(32, std::min((int)maxTokens, 128));
+        const int contextCapacity = 1024;
+        if (n_prompt + limit + 8 > contextCapacity) {
+            const std::string sourceMarker = "متن‌های مرتبط بازیابی‌شده:";
+            const std::string questionMarker = "پرسش دانش‌آموز:";
+            size_t sourceAt = prompt.find(sourceMarker);
+            size_t questionAt = prompt.find(questionMarker);
+            if (sourceAt != std::string::npos && questionAt != std::string::npos && questionAt > sourceAt) {
+                std::string prefix = prompt.substr(0, sourceAt + sourceMarker.size());
+                std::string suffix = prompt.substr(questionAt);
+                const std::string shortened = "\n[برای جا شدن سؤال، متن منابع کوتاه شد.]\n";
+                prompt = prefix + shortened + suffix;
+                n_prompt = tokenize_prompt(prompt, tokens);
+            }
         }
+        if (n_prompt <= 0) return env->NewStringUTF("آماده‌سازی متن سؤال ناموفق بود.");
+        // Dynamically reserve remaining context for generation instead of failing at a
+        // fixed 160-token output budget.
+        int availableForAnswer = contextCapacity - n_prompt - 8;
+        if (availableForAnswer < 32) {
+            return env->NewStringUTF("متن خود سؤال بیش از ظرفیت مدل است؛ لطفاً سؤال را کوتاه‌تر بنویسید.");
+        }
+        limit = std::min(limit, availableForAnswer);
 
         llama_batch batch = llama_batch_init(n_prompt > 64 ? n_prompt : 64, 0, 1);
         if (!batch.token || !batch.pos || !batch.n_seq_id || !batch.seq_id || !batch.logits) {

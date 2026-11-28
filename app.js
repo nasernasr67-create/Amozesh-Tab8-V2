@@ -326,9 +326,9 @@ PAGES.tutor=()=>{
   if(window.Android&&st.installed&&Android.generate){
    // ابتدا کل مجموعه درس‌ها و تمام صفحات PDF ذخیره‌شده جست‌وجو می‌شود؛ فقط قطعه‌های مرتبط به مدل فرستاده می‌شوند.
    const allDocs=tutorDocs('', '');
-   const ranked=tutorSearch(q,sub,gr).slice(0,3);
+   const ranked=tutorSearch(q,sub,gr).slice(0,2);
    const sources=ranked.map(d=>`پایه ${d.grade} · ${d.subject} · ${d.title}`).filter((x,i,a)=>a.indexOf(x)===i);
-   const bookContext=ranked.map((d,i)=>`[منبع ${i+1} | پایه ${d.grade} | ${d.subject} | ${d.title}]\n${String(d.text||'').slice(0,220)}`).join('\n\n').slice(0,850);
+   const bookContext=ranked.map((d,i)=>`[منبع ${i+1} | پایه ${d.grade} | ${d.subject} | ${d.title}]\n${String(d.text||'').slice(0,180)}`).join('\n\n').slice(0,420);
    const context=`نتیجه جست‌وجوی سراسری: ${allDocs.length} بخش درس و PDF بررسی شد.\nپایه انتخابی: ${gr} · درس انتخابی: ${sub||'همه درس‌ها'}\nمتن‌های مرتبط بازیابی‌شده:\n${bookContext||'در منابع فعلی متن مرتبطی پیدا نشد. در این حالت با دانش آموزشی خودت پاسخ بده و ادعا نکن پاسخ از کتاب است.'}`;
    const id=String(++localTutorRequestId),box=$('#tutorResult');localTutorPending[id]={q};box.dataset.requestId=id;box.innerHTML='<div class="card"><p>🧠 در حال جست‌وجو در همه درس‌ها و PDFها و آماده‌سازی پاسخ…</p><p class="mut">ممکن است برای تولید پاسخ چند لحظه زمان لازم باشد.</p></div>';
    const sourceHtml=`<div class="mut">🔎 جست‌وجوی سراسری در ${fa(allDocs.length)} بخش درس و صفحه PDF انجام شد.</div>`+sources.map(x=>`<div class="mut">📘 ${esc(x)}</div>`).join('');

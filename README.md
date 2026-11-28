@@ -127,3 +127,8 @@ GitHub Actions فایل‌های `pdf.min.js` و `pdf.worker.min.js` را دری
 - دستور مدل به حالت پاسخ مستقیم (بدون زنجیره استدلال طولانی) تغییر کرده و پاسخ کوتاه‌تر و مناسب آموزش تنظیم شده است.
 - فایل‌های PDF اسکن‌شده/تصویری بدون OCR قابل جست‌وجو نیستند.
 - ZIP ارسالی حاوی PDFهای شخصی واقعی نیست؛ فقط کتاب نمونه پایه ششم و PDF.js دارد. PDFهایی که کاربر از داخل برنامه وارد می‌کند، متن استخراج‌شده‌شان در داده‌های برنامه ذخیره و در جست‌وجوی سراسری استفاده می‌شود. برای قراردادن PDFهای مشخص به‌صورت پیش‌فرض داخل APK، باید خود فایل‌های PDF نیز جداگانه در اختیار پروژه قرار گیرند.
+
+
+### Tutor context-window handling
+
+The local tutor now shortens retrieved PDF/book passages automatically when the prompt approaches the 1024-token context window, preserves the student question, and dynamically reduces answer length rather than rejecting a normal question because of retrieved context. Retrieval is limited to the two strongest passages in the WebView layer.
